@@ -44,7 +44,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         {/* Applies the saved (or device) light/dark theme before the first paint – no flash. */}
         <InlineScript html={THEME_SCRIPT} />
       </head>
-      <body className="min-h-dvh">
+      {/* Browser extensions (e.g. ColorZilla's cz-shortcut-listen) add attributes to <body> before
+          React hydrates. This only ignores <body>'s own attributes – mismatches inside it are still reported. */}
+      <body className="min-h-dvh" suppressHydrationWarning>
         {children}
         <Toaster position="top-center" theme="system" toastOptions={{ classNames: { toast: "!rounded-[var(--radius-lg)] !border-line !font-sans" } }} />
       </body>
