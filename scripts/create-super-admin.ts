@@ -14,8 +14,9 @@ import { randomBytes, randomUUID } from "node:crypto";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { hashPassword } from "better-auth/crypto";
 import { PrismaClient } from "../src/generated/prisma/client";
+import { pgPoolConfig } from "../src/lib/db-config";
 
-const db = new PrismaClient({ adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL! }) });
+const db = new PrismaClient({ adapter: new PrismaPg(pgPoolConfig()) });
 
 function arg(name: string): string | undefined {
   const i = process.argv.indexOf(`--${name}`);

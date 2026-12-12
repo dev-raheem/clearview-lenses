@@ -1,12 +1,18 @@
+import { Pool } from "pg";
 import { PrismaPg } from "@prisma/adapter-pg";
+import { attachDatabasePool } from "@vercel/functions";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { PrismaClient } from "@/generated/prisma/client";
+import { pgPoolConfig } from "./db-config";
 
-function createClient(connectionString = process.env.DATABASE_URL) {
-  if (!connectionString) throw new Error("DATABASE_URL is not set");
-  const adapter = new PrismaPg({ connectionString });
+/** `ca: null` skips DATABASE_SSL_CA (Hyperdrive connections are local to the Worker). */
+function createClient(connectionString = process.env.DATABASE_URL, ca?: string | null) {
+  const pool = new Pool(pgPoolConfig(connectionString, ca === undefined ? process.env.DATABASE_SSL_CA : ca));
+  // On Vercel (Fluid compute), close idle connections before an instance is suspended so the
+  // database's connection limit is not used up by sleeping instances.
+  if (process.env.VERCEL) attachDatabasePool(pool);
   return new PrismaClient({
-    adapter,
+    adapter: new PrismaPg(pool),
     log: process.env.NODE_ENV === "development" ? ["warn", "error"] : ["error"],
   });
 }
@@ -26,7 +32,7 @@ function requestClient(): Client {
   let client = perRequest.get(ctx);
   if (!client) {
     const hyperdrive = (env as { HYPERDRIVE?: { connectionString: string } }).HYPERDRIVE;
-    client = createClient(hyperdrive?.connectionString);
+    client = hyperdrive ? createClient(hyperdrive.connectionString, null) : createClient();
     perRequest.set(ctx, client);
   }
   return client;

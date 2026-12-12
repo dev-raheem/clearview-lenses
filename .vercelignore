@@ -1,0 +1,15 @@
+# Never upload secrets or local data with `vercel deploy`.
+.env*
+!.env.example
+.dev.vars*
+storage
+storage-test
+tests/e2e/.auth
+# Build and test leftovers (Vercel builds from source).
+.next
+.open-next
+.wrangler
+node_modules
+test-results
+playwright-report
+*.tsbuildinfo

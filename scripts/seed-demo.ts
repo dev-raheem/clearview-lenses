@@ -15,6 +15,7 @@ import { randomUUID } from "node:crypto";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { hashPassword } from "better-auth/crypto";
 import { PrismaClient } from "../src/generated/prisma/client";
+import { pgPoolConfig } from "../src/lib/db-config";
 import type { OrderStatus, PrescriptionStatus, UserRole } from "../src/generated/prisma/enums";
 
 const url = process.env.DATABASE_URL ?? "";
@@ -25,7 +26,7 @@ if (process.env.NODE_ENV === "production" || !/localhost|127\.0\.0\.1/.test(url)
   }
 }
 
-const db = new PrismaClient({ adapter: new PrismaPg({ connectionString: url }) });
+const db = new PrismaClient({ adapter: new PrismaPg(pgPoolConfig(url)) });
 export const DEMO_PASSWORD = "ClearView@Demo2026";
 
 let seed = 42;
