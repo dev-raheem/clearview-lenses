@@ -152,6 +152,7 @@ Only `NEXT_PUBLIC_SITE_URL` reaches the browser. Every other variable is server-
 | `npm test` | All Vitest tests (unit + integration) |
 | `npm run test:unit` / `npm run test:integration` | One Vitest group |
 | `npm run test:e2e` | Playwright end-to-end tests |
+| `npm run cf:build` / `cf:preview` / `cf:deploy` | Cloudflare Workers build, local preview and deploy (experimental, see limitations) |
 
 ## Admin setup
 
@@ -259,3 +260,4 @@ vercel.json                daily prescription-retention schedule (private functi
 9. **The retention schedule's function name is unconfirmed until the first deploy.** The job is a private Vercel Schedule (`function` target). Its name follows Vercel's Next.js example but could not be checked without the Vercel CLI. A mismatch makes the deployment fail rather than skip the job. Vercel Schedules is also in beta and must be enabled for your team. See [DEPLOYMENT.md](docs/DEPLOYMENT.md#5-scheduled-prescription-retention).
 10. **Rate limits are stored in PostgreSQL.** That suits one store. Very high traffic would call for a dedicated store such as Redis.
 11. **Local file storage only works on a single server.** On Vercel the filesystem is temporary, so `STORAGE_DRIVER=supabase` is required.
+12. **Cloudflare Workers is prepared but does not work yet.** Pages built with Cache Components hang in the Workers runtime until the OpenNext adapter supports them. See [DEPLOYMENT.md](docs/DEPLOYMENT.md#cloudflare-workers-prepared-not-usable-yet).

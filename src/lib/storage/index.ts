@@ -33,7 +33,8 @@ function assertSafeKey(key: string) {
 // ───────────── local driver ─────────────
 
 function localRoot(kind: "private" | "public") {
-  return path.resolve(env().STORAGE_LOCAL_ROOT, kind);
+  // turbopackIgnore: a runtime-only data folder – never trace it (or the project) into the build.
+  return path.resolve(/* turbopackIgnore: true */ env().STORAGE_LOCAL_ROOT, kind);
 }
 
 export function localPath(kind: "private" | "public", key: string) {

@@ -125,6 +125,29 @@ Switch to **Live Mode** keys only after the test run in [Verify each integration
 - To run it now: **Vercel › Project › Schedules › prescription-retention › Run Schedule**, or `vercel schedules invoke prescription-retention`. Run history is under `vercel schedules executions list prescription-retention`.
 - **Other hosts:** set `CRON_SECRET` and call `GET /api/cron/prescription-retention` daily with the header `Authorization: Bearer <CRON_SECRET>`, from any scheduler (cron, GitHub Actions, and so on). Without `CRON_SECRET` set, that endpoint refuses every call with status 503.
 
+## Cloudflare Workers (prepared, not usable yet)
+
+The repository holds a ready Cloudflare configuration, using the OpenNext adapter:
+- `wrangler.jsonc`
+- `open-next.config.ts`
+- `cloudflare/worker.ts`, which adds the daily retention cron
+- `npm run cf:build`, `cf:preview` and `cf:deploy`
+- a database client that opens one connection per request on Workers, as Cloudflare requires
+
+**It does not work yet.** I tested it on 12 Dec 2026 with `@opennextjs/cloudflare` 1.21.0 and Next.js 16.5.1:
+
+- The build succeeds at 4.3 MiB compressed. That needs the **Workers Paid** plan: the free plan's limit is 3 MiB, and its 10 ms CPU allowance per request is too small for page rendering and password hashing.
+- API routes, the sitemap and image optimisation work in Cloudflare's runtime.
+- **Every page that uses Cache Components hangs.** Next.js reports *"cannot guarantee that Cache Components will run as expected due to the current runtime's implementation of `setTimeout()`"*, and OpenNext lists Cache Components as not fully supported ([tracking PR](https://github.com/opennextjs/opennextjs-cloudflare/pull/1318)).
+
+Once OpenNext supports Cache Components, finishing the setup needs:
+- an R2 or KV incremental cache plus a tag cache (see the [OpenNext caching guide](https://opennext.js.org/cloudflare/caching));
+- a Hyperdrive binding named `HYPERDRIVE`, pointing at the Supabase database;
+- the variables in section 2, set in the Cloudflare dashboard;
+- `npm run cf:deploy`.
+
+Until then, deploy on Vercel (above), or on any host that runs `npm run build && npm start` with Node.js 22+.
+
 ## Verify each integration
 
 Do these in Razorpay **Test Mode**, with real email delivery:

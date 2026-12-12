@@ -16,7 +16,7 @@ const FILE_RE = /^\d+-[\w-]+\.json$/;
 const URL_RE = /(https?:\/\/[^\s<>"'()[\]]+)/g;
 
 function mailDir() {
-  return path.resolve(env().STORAGE_LOCAL_ROOT, "dev-mail");
+  return path.resolve(/* turbopackIgnore: true */ env().STORAGE_LOCAL_ROOT, /* turbopackIgnore: true */ "dev-mail");
 }
 
 async function readMail(file: string): Promise<Mail | null> {

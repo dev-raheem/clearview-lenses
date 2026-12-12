@@ -15,6 +15,29 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
+  // Local runtime data (prescription uploads, dev mailbox, test files) must never be copied into a
+  // server build, whatever the file tracer infers from the storage code.
+  // Development tooling and Prisma's CLI/other-database engines are never needed at runtime; keeping
+  // them out matters for size-limited hosts such as Cloudflare Workers.
+  outputFileTracingExcludes: {
+    "**": [
+      "./storage/**",
+      "./storage-test/**",
+      "./test-results/**",
+      "./playwright-report/**",
+      "./.open-next/**",
+      "./.wrangler/**",
+      "./node_modules/prisma/**",
+      "./node_modules/@prisma/{dev,studio-core,fetch-engine,engines,engines-version,get-platform,config}/**",
+      "./node_modules/@prisma/client/runtime/*.{mysql,sqlite,sqlserver,cockroachdb}.*",
+      "./node_modules/@electric-sql/**",
+      "./node_modules/{eslint,eslint-*,@eslint,@eslint-community,typescript-eslint,@typescript-eslint,@next/eslint-plugin-next}/**",
+      "./node_modules/{vitest,@vitest,vite,playwright,playwright-core,@playwright}/**",
+      "./node_modules/{wrangler,miniflare,workerd,@cloudflare/workerd-*,esbuild,@esbuild,typescript,@babel,@aws-sdk,@aws-crypto,@smithy,@opennextjs}/**",
+      // Social-image generation (next/og) is not used: Open Graph images are static files.
+      "./node_modules/next/dist/compiled/@vercel/og/**",
+    ],
+  },
   turbopack: {
     rules: {
       "*.css": {

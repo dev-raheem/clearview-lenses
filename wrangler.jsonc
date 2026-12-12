@@ -1,0 +1,16 @@
+// Cloudflare Workers deployment (OpenNext). See docs/DEPLOYMENT.md › "Cloudflare".
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "clearview-lenses",
+  // Our wrapper around the generated .open-next/worker.js: adds the daily cron handler.
+  "main": "cloudflare/worker.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "clearview-lenses" }],
+  // next/image optimisation through Cloudflare Images.
+  "images": { "binding": "IMAGES" },
+  // Prescription retention: daily at 02:30 IST (21:00 UTC).
+  "triggers": { "crons": ["0 21 * * *"] },
+  "observability": { "enabled": true }
+}

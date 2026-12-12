@@ -43,7 +43,7 @@ async function deliverViaResend(to: string, email: RenderedEmail): Promise<{ id?
 
 /** Development only: writes the email to ./storage/dev-mail so it can be opened from /dev/mailbox. */
 async function deliverToDevMailbox(to: string, template: string, email: RenderedEmail) {
-  const dir = path.resolve(env().STORAGE_LOCAL_ROOT, "dev-mail");
+  const dir = path.resolve(/* turbopackIgnore: true */ env().STORAGE_LOCAL_ROOT, /* turbopackIgnore: true */ "dev-mail");
   await mkdir(dir, { recursive: true });
   const file = `${Date.now()}-${template}.json`;
   await writeFile(path.join(dir, file), JSON.stringify({ to, subject: email.subject, html: email.html, text: email.text, at: new Date().toISOString() }));

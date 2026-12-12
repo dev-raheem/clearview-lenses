@@ -19,7 +19,10 @@
     "test": "vitest run",
     "test:unit": "vitest run tests/unit",
     "test:integration": "vitest run tests/integration",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "cf:build": "bash scripts/build-cloudflare.sh",
+    "cf:preview": "bash scripts/build-cloudflare.sh && opennextjs-cloudflare preview",
+    "cf:deploy": "bash scripts/build-cloudflare.sh && opennextjs-cloudflare deploy -- --keep-vars"
   },
   "dependencies": {
     "@prisma/adapter-pg": "^7.10.1",
@@ -42,6 +45,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@opennextjs/cloudflare": "^1.21.0",
     "@playwright/test": "^1.65.2",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^24.19.4",
@@ -55,7 +59,8 @@
     "tailwindcss": "4.3.3",
     "tsx": "^4.23.15",
     "typescript": "^5",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "wrangler": "^4.173.1"
   },
   "allowScripts": {
     "esbuild@0.28.2": true,
