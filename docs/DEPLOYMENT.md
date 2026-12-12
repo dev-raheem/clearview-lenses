@@ -14,6 +14,8 @@ Other hosts work too. The app is a standard Next.js 16 Node.js server (`npm run 
 
 ## 1. Supabase (database and storage)
 
+> **Quickest path:** with the project linked (`vercel link`), run `vercel integration add supabase --billing-plan free --meta region=bom1`. It creates the database in Mumbai and adds the `POSTGRES_*` and `SUPABASE_*` variables to the project; copy `POSTGRES_URL` into `DATABASE_URL`. The steps below are the manual alternative.
+
 1. Create a project. Pick the **Mumbai (ap-south-1)** region, close to Lucknow customers.
 2. Under **Project Settings › Database › Connection string**, copy two URLs:
    - **Transaction pooler** (port 6543). The app uses this one: it goes into `DATABASE_URL` on Vercel.
@@ -52,6 +54,7 @@ Run `npx prisma migrate deploy` again whenever a new release contains migrations
 | Variable | Value |
 |---|---|
 | `DATABASE_URL` | Supabase **transaction pooler** URL (port 6543) |
+| `DATABASE_SSL_CA` | Supabase's root CA certificate ([prod-ca-2021.crt](https://supabase-downloads.s3-ap-southeast-1.amazonaws.com/prod/ssl/prod-ca-2021.crt)). Without it, node-postgres rejects Supabase's certificate ("self-signed certificate in certificate chain"); with it, every connection is fully verified |
 | `NEXT_PUBLIC_SITE_URL` | `https://www.yourstore.in` (no trailing slash) |
 | `BETTER_AUTH_URL` | Same as above |
 | `BETTER_AUTH_SECRET` | `openssl rand -base64 48` |

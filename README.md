@@ -4,6 +4,8 @@
 
 Customers choose lenses (brand, index, coating), upload or type their prescription, and pay online with Razorpay or with cash on delivery. A qualified optician checks every prescription before the lenses are made. Staff run the store from a separate admin panel, and each staff role only sees what it needs.
 
+**Live:** https://clearview-lenses.vercel.app (Vercel, functions in Mumbai; Supabase Postgres and private storage in Mumbai)
+
 - [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) – putting the store live (Vercel, Supabase, Razorpay, Resend) and the launch checklist
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) – how it works inside: security model, order lifecycle, payments, prescriptions, caching
 
@@ -118,6 +120,7 @@ All variables are documented in [.env.example](.env.example). Summary:
 | Variable | Required | Purpose |
 |---|---|---|
 | `DATABASE_URL` | yes | PostgreSQL connection string |
+| `DATABASE_SSL_CA` | for Supabase | Provider's root CA (PEM); connections are then fully certificate-verified |
 | `NEXT_PUBLIC_SITE_URL` | yes | Public URL, no trailing slash (links, SEO, emails) |
 | `BETTER_AUTH_URL` | yes | Same as the site URL |
 | `BETTER_AUTH_SECRET` | yes | Session signing secret, 32+ characters |
